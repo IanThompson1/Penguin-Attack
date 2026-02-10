@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvqhy0shqk8wg"]
+
+[ext_resource type="Script" uid="uid://s2vlxyjhy3ik" path="res://ramp.gd" id="1_sqs1n"]
+[ext_resource type="Texture2D" uid="uid://ds5h22cb5l4h6" path="res://art/ramps/ramp18.png" id="2_tfnrl"]
+[ext_resource type="FontFile" uid="uid://cpd4vbv2u2x2u" path="res://art/Xolonium-Regular.ttf" id="3_tfnrl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3mex0"]
+friction = 0.0
+
+[sub_resource type="Curve2D" id="Curve2D_3mex0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 184, 142, 0, 0, 0, 0, 184, 373, 0, 0, 0, 0, 192, 386, 0, 0, 0, 0, 206, 394, 0, 0, 0, 0, 220, 398, 0, 0, 0, 0, 230, 399, 0, 0, 0, 0, 317, 429)
+}
+point_count = 7
+
+[node name="Ramp" type="StaticBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_3mex0")
+script = ExtResource("1_sqs1n")
+
+[node name="ramp" type="Sprite2D" parent="."]
+position = Vector2(182, 350)
+scale = Vector2(1.017, 1)
+texture = ExtResource("2_tfnrl")
+
+[node name="RampPath3" type="Path2D" parent="."]
+curve = SubResource("Curve2D_3mex0")
+
+[node name="RampPathFollow" type="PathFollow2D" parent="RampPath3"]
+position = Vector2(184, 142)
+rotation = 1.5708
+loop = false
+
+[node name="RampPath2" type="Path2D" parent="."]
+position = Vector2(-8, 5)
+curve = SubResource("Curve2D_3mex0")
+
+[node name="RampPathFollow" type="PathFollow2D" parent="RampPath2"]
+position = Vector2(184, 142)
+rotation = 1.5708
+loop = false
+
+[node name="RampPath1" type="Path2D" parent="."]
+position = Vector2(-15, 10)
+curve = SubResource("Curve2D_3mex0")
+
+[node name="RampPathFollow" type="PathFollow2D" parent="RampPath1"]
+position = Vector2(184, 142)
+rotation = 1.5708
+loop = false
+
+[node name="rampAdjust" type="VSlider" parent="."]
+offset_left = 239.0
+offset_top = 483.0
+offset_right = 314.0
+offset_bottom = 591.0
+min_value = 1.0
+max_value = 18.0
+value = 18.0
+rounded = true
+
+[node name="Label" type="Label" parent="rampAdjust"]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 108.0
+offset_right = 90.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_tfnrl")
+theme_override_font_sizes/font_size = 22
+text = "Change 
+Angle"
+horizontal_alignment = 1
+
+[node name="Tracer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="TracerDot" type="Timer" parent="."]
+wait_time = 0.05
+
+[connection signal="value_changed" from="rampAdjust" to="." method="_on_ramp_adjust_value_changed"]
+[connection signal="timeout" from="Tracer" to="." method="_on_tracer_timeout"]
+[connection signal="timeout" from="TracerDot" to="." method="_on_tracer_dot_timeout"]

@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://ba4sp0no5uhi"]
+
+[ext_resource type="Script" uid="uid://cbea3fkhbhnd" path="res://icestrong_1.gd" id="1_68bje"]
+[ext_resource type="Texture2D" uid="uid://bilthl1c6sl1c" path="res://art/ice/strongIce1.png" id="2_68bje"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p85m"]
+size = Vector2(10, 46)
+
+[node name="StrongIce" type="RigidBody2D"]
+mass = 2.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_68bje")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5p85m")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(5, 2.5332e-07)
+scale = Vector2(0.04, 0.092)
+texture = ExtResource("2_68bje")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

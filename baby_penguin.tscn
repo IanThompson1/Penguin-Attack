@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://bph6oho043f61"]
+
+[ext_resource type="Script" uid="uid://d4feayhc2djxh" path="res://baby_penguin.gd" id="1_7jdql"]
+[ext_resource type="Texture2D" uid="uid://c4suw51561oap" path="res://art/penguin chinstrap 1.png" id="2_no05b"]
+[ext_resource type="Texture2D" uid="uid://cphlh5wfitfxi" path="res://art/penguin chinstrap 2.png" id="3_a3gvu"]
+[ext_resource type="Texture2D" uid="uid://bo0uyi0tnu7p5" path="res://art/penguin chinstrap 3.png" id="4_1ms42"]
+[ext_resource type="Texture2D" uid="uid://ejv6w4h2n5t8" path="res://art/penguin chinstrap 4.png" id="5_8xwq3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wpjn5"]
+friction = 0.05
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4vbg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_no05b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_a3gvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1ms42")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_8xwq3")
+}],
+"loop": true,
+"name": &"slide",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wpjn5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wpjn5"]
+radius = 7.0
+height = 28.0
+
+[node name="BabyPenguin" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_wpjn5")
+gravity_scale = 0.7
+freeze_mode = 1
+continuous_cd = 2
+linear_damp = 0.1
+script = ExtResource("1_7jdql")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = -0.120428
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_q4vbg")
+animation = &"fly"
+speed_scale = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+material = SubResource("CanvasItemMaterial_wpjn5")
+shape = SubResource("CapsuleShape2D_wpjn5")
+
+[node name="Temp kill" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="check death" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Temp kill" to="." method="_on_temp_kill_timeout"]
+[connection signal="timeout" from="check death" to="." method="_on_check_death_timeout"]

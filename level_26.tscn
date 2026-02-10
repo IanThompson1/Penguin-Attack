@@ -1,0 +1,1123 @@
+[gd_scene load_steps=19 format=3 uid="uid://ce4xkekmocpwh"]
+
+[ext_resource type="Script" uid="uid://bmbjypnis0r7u" path="res://level.gd" id="1_vr5lq"]
+[ext_resource type="Texture2D" uid="uid://c6g86v1pijb6b" path="res://art/Glacial-mountains/background_glacial_mountains.png" id="2_42iuy"]
+[ext_resource type="Texture2D" uid="uid://bhb8fuifvuays" path="res://art/Glacial-mountains/Layers/cloud_lonely.png" id="3_l7aa0"]
+[ext_resource type="PackedScene" uid="uid://cvqhy0shqk8wg" path="res://ramp.tscn" id="4_78lhe"]
+[ext_resource type="Texture2D" uid="uid://d3jfcifukxqnt" path="res://art/SnowyTileset.png" id="5_upwit"]
+[ext_resource type="Texture2D" uid="uid://c4suw51561oap" path="res://art/penguin chinstrap 1.png" id="6_ju5g3"]
+[ext_resource type="Texture2D" uid="uid://dld2b6teftins" path="res://art/penguin rockhopper 1.png" id="7_2i8fw"]
+[ext_resource type="Texture2D" uid="uid://cssptridgndvv" path="res://art/penguin.png" id="8_pegiy"]
+[ext_resource type="Texture2D" uid="uid://g0jdq2b0q7ej" path="res://art/penguin emperor 1.png" id="9_0jfd3"]
+[ext_resource type="PackedScene" uid="uid://bkg3lpf8cysup" path="res://biggolem.tscn" id="13_x48lw"]
+[ext_resource type="Script" uid="uid://ck0numcdtmvi" path="res://camera.gd" id="14_5uo71"]
+[ext_resource type="Texture2D" uid="uid://5pad8lmv7urx" path="res://art/snowybackground.png" id="15_137nj"]
+[ext_resource type="Texture2D" uid="uid://rr3pcw4neua1" path="res://art/unstar.png" id="16_mgomn"]
+[ext_resource type="Texture2D" uid="uid://55lrpo0l6014" path="res://art/arrowUp.png" id="17_lvfx8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gyffv"]
+friction = 0.15
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyffv"]
+size = Vector2(136.063, 138.25)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5rr72"]
+texture = ExtResource("5_upwit")
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+18:0/0 = 0
+21:0/0 = 0
+22:0/0 = 0
+23:0/0 = 0
+24:0/0 = 0
+25:0/0 = 0
+26:0/0 = 0
+27:0/0 = 0
+28:0/0 = 0
+29:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+18:1/0 = 0
+19:1/0 = 0
+20:1/0 = 0
+21:1/0 = 0
+22:1/0 = 0
+23:1/0 = 0
+24:1/0 = 0
+25:1/0 = 0
+26:1/0 = 0
+27:1/0 = 0
+28:1/0 = 0
+29:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+16:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+19:2/0 = 0
+20:2/0 = 0
+21:2/0 = 0
+22:2/0 = 0
+23:2/0 = 0
+24:2/0 = 0
+25:2/0 = 0
+26:2/0 = 0
+27:2/0 = 0
+28:2/0 = 0
+29:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+18:3/0 = 0
+19:3/0 = 0
+20:3/0 = 0
+21:3/0 = 0
+22:3/0 = 0
+23:3/0 = 0
+24:3/0 = 0
+25:3/0 = 0
+26:3/0 = 0
+27:3/0 = 0
+28:3/0 = 0
+29:3/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+17:4/0 = 0
+18:4/0 = 0
+19:4/0 = 0
+20:4/0 = 0
+21:4/0 = 0
+22:4/0 = 0
+23:4/0 = 0
+24:4/0 = 0
+25:4/0 = 0
+26:4/0 = 0
+27:4/0 = 0
+28:4/0 = 0
+29:4/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+16:5/0 = 0
+17:5/0 = 0
+18:5/0 = 0
+19:5/0 = 0
+20:5/0 = 0
+21:5/0 = 0
+22:5/0 = 0
+23:5/0 = 0
+24:5/0 = 0
+25:5/0 = 0
+26:5/0 = 0
+27:5/0 = 0
+28:5/0 = 0
+29:5/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+25:6/0 = 0
+26:6/0 = 0
+27:6/0 = 0
+28:6/0 = 0
+29:6/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+16:7/0 = 0
+17:7/0 = 0
+18:7/0 = 0
+19:7/0 = 0
+20:7/0 = 0
+21:7/0 = 0
+22:7/0 = 0
+23:7/0 = 0
+24:7/0 = 0
+25:7/0 = 0
+26:7/0 = 0
+27:7/0 = 0
+28:7/0 = 0
+29:7/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+14:8/0 = 0
+15:8/0 = 0
+16:8/0 = 0
+17:8/0 = 0
+18:8/0 = 0
+19:8/0 = 0
+20:8/0 = 0
+21:8/0 = 0
+22:8/0 = 0
+23:8/0 = 0
+24:8/0 = 0
+25:8/0 = 0
+26:8/0 = 0
+27:8/0 = 0
+28:8/0 = 0
+29:8/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+15:9/0 = 0
+16:9/0 = 0
+17:9/0 = 0
+18:9/0 = 0
+19:9/0 = 0
+20:9/0 = 0
+21:9/0 = 0
+22:9/0 = 0
+23:9/0 = 0
+24:9/0 = 0
+25:9/0 = 0
+26:9/0 = 0
+27:9/0 = 0
+28:9/0 = 0
+29:9/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+13:10/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+16:10/0 = 0
+17:10/0 = 0
+18:10/0 = 0
+19:10/0 = 0
+20:10/0 = 0
+21:10/0 = 0
+22:10/0 = 0
+23:10/0 = 0
+24:10/0 = 0
+25:10/0 = 0
+26:10/0 = 0
+27:10/0 = 0
+28:10/0 = 0
+29:10/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+6:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+15:11/0 = 0
+16:11/0 = 0
+17:11/0 = 0
+18:11/0 = 0
+19:11/0 = 0
+20:11/0 = 0
+21:11/0 = 0
+22:11/0 = 0
+23:11/0 = 0
+24:11/0 = 0
+25:11/0 = 0
+26:11/0 = 0
+27:11/0 = 0
+28:11/0 = 0
+29:11/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+5:12/0 = 0
+6:12/0 = 0
+7:12/0 = 0
+8:12/0 = 0
+9:12/0 = 0
+10:12/0 = 0
+11:12/0 = 0
+12:12/0 = 0
+13:12/0 = 0
+25:12/0 = 0
+26:12/0 = 0
+27:12/0 = 0
+28:12/0 = 0
+29:12/0 = 0
+1:13/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+8:13/0 = 0
+9:13/0 = 0
+10:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+13:13/0 = 0
+25:13/0 = 0
+26:13/0 = 0
+27:13/0 = 0
+28:13/0 = 0
+29:13/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
+6:16/0 = 0
+7:16/0 = 0
+8:16/0 = 0
+9:16/0 = 0
+10:16/0 = 0
+11:16/0 = 0
+12:16/0 = 0
+13:16/0 = 0
+16:16/0 = 0
+17:16/0 = 0
+18:16/0 = 0
+19:16/0 = 0
+20:16/0 = 0
+21:16/0 = 0
+22:16/0 = 0
+23:16/0 = 0
+24:16/0 = 0
+1:17/0 = 0
+2:17/0 = 0
+3:17/0 = 0
+4:17/0 = 0
+5:17/0 = 0
+6:17/0 = 0
+7:17/0 = 0
+8:17/0 = 0
+9:17/0 = 0
+10:17/0 = 0
+11:17/0 = 0
+12:17/0 = 0
+13:17/0 = 0
+15:17/0 = 0
+16:17/0 = 0
+17:17/0 = 0
+18:17/0 = 0
+19:17/0 = 0
+20:17/0 = 0
+21:17/0 = 0
+22:17/0 = 0
+23:17/0 = 0
+24:17/0 = 0
+1:18/0 = 0
+2:18/0 = 0
+3:18/0 = 0
+4:18/0 = 0
+5:18/0 = 0
+6:18/0 = 0
+7:18/0 = 0
+8:18/0 = 0
+9:18/0 = 0
+10:18/0 = 0
+11:18/0 = 0
+12:18/0 = 0
+13:18/0 = 0
+15:18/0 = 0
+16:18/0 = 0
+17:18/0 = 0
+18:18/0 = 0
+19:18/0 = 0
+20:18/0 = 0
+21:18/0 = 0
+22:18/0 = 0
+23:18/0 = 0
+24:18/0 = 0
+1:19/0 = 0
+2:19/0 = 0
+3:19/0 = 0
+4:19/0 = 0
+5:19/0 = 0
+6:19/0 = 0
+7:19/0 = 0
+8:19/0 = 0
+9:19/0 = 0
+10:19/0 = 0
+11:19/0 = 0
+12:19/0 = 0
+13:19/0 = 0
+15:19/0 = 0
+16:19/0 = 0
+17:19/0 = 0
+18:19/0 = 0
+19:19/0 = 0
+20:19/0 = 0
+21:19/0 = 0
+22:19/0 = 0
+23:19/0 = 0
+24:19/0 = 0
+1:20/0 = 0
+2:20/0 = 0
+3:20/0 = 0
+4:20/0 = 0
+5:20/0 = 0
+6:20/0 = 0
+7:20/0 = 0
+8:20/0 = 0
+9:20/0 = 0
+10:20/0 = 0
+11:20/0 = 0
+12:20/0 = 0
+13:20/0 = 0
+15:20/0 = 0
+16:20/0 = 0
+17:20/0 = 0
+18:20/0 = 0
+19:20/0 = 0
+20:20/0 = 0
+21:20/0 = 0
+22:20/0 = 0
+23:20/0 = 0
+24:20/0 = 0
+1:21/0 = 0
+2:21/0 = 0
+3:21/0 = 0
+4:21/0 = 0
+5:21/0 = 0
+9:21/0 = 0
+10:21/0 = 0
+11:21/0 = 0
+12:21/0 = 0
+13:21/0 = 0
+15:21/0 = 0
+16:21/0 = 0
+17:21/0 = 0
+18:21/0 = 0
+19:21/0 = 0
+20:21/0 = 0
+21:21/0 = 0
+22:21/0 = 0
+23:21/0 = 0
+24:21/0 = 0
+1:22/0 = 0
+2:22/0 = 0
+3:22/0 = 0
+4:22/0 = 0
+5:22/0 = 0
+9:22/0 = 0
+10:22/0 = 0
+11:22/0 = 0
+12:22/0 = 0
+13:22/0 = 0
+15:22/0 = 0
+16:22/0 = 0
+17:22/0 = 0
+18:22/0 = 0
+19:22/0 = 0
+20:22/0 = 0
+21:22/0 = 0
+22:22/0 = 0
+23:22/0 = 0
+24:22/0 = 0
+1:23/0 = 0
+2:23/0 = 0
+3:23/0 = 0
+4:23/0 = 0
+5:23/0 = 0
+9:23/0 = 0
+10:23/0 = 0
+11:23/0 = 0
+12:23/0 = 0
+13:23/0 = 0
+15:23/0 = 0
+16:23/0 = 0
+17:23/0 = 0
+18:23/0 = 0
+19:23/0 = 0
+20:23/0 = 0
+21:23/0 = 0
+22:23/0 = 0
+23:23/0 = 0
+24:23/0 = 0
+1:24/0 = 0
+2:24/0 = 0
+3:24/0 = 0
+4:24/0 = 0
+5:24/0 = 0
+6:24/0 = 0
+7:24/0 = 0
+8:24/0 = 0
+9:24/0 = 0
+10:24/0 = 0
+11:24/0 = 0
+12:24/0 = 0
+13:24/0 = 0
+16:24/0 = 0
+17:24/0 = 0
+18:24/0 = 0
+19:24/0 = 0
+20:24/0 = 0
+21:24/0 = 0
+22:24/0 = 0
+23:24/0 = 0
+24:24/0 = 0
+1:25/0 = 0
+2:25/0 = 0
+3:25/0 = 0
+4:25/0 = 0
+5:25/0 = 0
+6:25/0 = 0
+7:25/0 = 0
+8:25/0 = 0
+9:25/0 = 0
+10:25/0 = 0
+11:25/0 = 0
+12:25/0 = 0
+13:25/0 = 0
+1:26/0 = 0
+2:26/0 = 0
+3:26/0 = 0
+4:26/0 = 0
+5:26/0 = 0
+6:26/0 = 0
+7:26/0 = 0
+8:26/0 = 0
+9:26/0 = 0
+10:26/0 = 0
+11:26/0 = 0
+12:26/0 = 0
+13:26/0 = 0
+15:26/0 = 0
+16:26/0 = 0
+17:26/0 = 0
+18:26/0 = 0
+19:26/0 = 0
+20:26/0 = 0
+21:26/0 = 0
+22:26/0 = 0
+23:26/0 = 0
+24:26/0 = 0
+25:26/0 = 0
+1:27/0 = 0
+2:27/0 = 0
+3:27/0 = 0
+4:27/0 = 0
+5:27/0 = 0
+6:27/0 = 0
+7:27/0 = 0
+8:27/0 = 0
+9:27/0 = 0
+10:27/0 = 0
+11:27/0 = 0
+12:27/0 = 0
+13:27/0 = 0
+15:27/0 = 0
+16:27/0 = 0
+17:27/0 = 0
+18:27/0 = 0
+19:27/0 = 0
+20:27/0 = 0
+21:27/0 = 0
+22:27/0 = 0
+23:27/0 = 0
+24:27/0 = 0
+25:27/0 = 0
+1:28/0 = 0
+2:28/0 = 0
+3:28/0 = 0
+4:28/0 = 0
+5:28/0 = 0
+6:28/0 = 0
+7:28/0 = 0
+8:28/0 = 0
+9:28/0 = 0
+10:28/0 = 0
+11:28/0 = 0
+12:28/0 = 0
+13:28/0 = 0
+15:28/0 = 0
+16:28/0 = 0
+17:28/0 = 0
+18:28/0 = 0
+19:28/0 = 0
+20:28/0 = 0
+21:28/0 = 0
+22:28/0 = 0
+23:28/0 = 0
+24:28/0 = 0
+25:28/0 = 0
+1:29/0 = 0
+2:29/0 = 0
+3:29/0 = 0
+4:29/0 = 0
+5:29/0 = 0
+6:29/0 = 0
+7:29/0 = 0
+8:29/0 = 0
+9:29/0 = 0
+10:29/0 = 0
+11:29/0 = 0
+12:29/0 = 0
+13:29/0 = 0
+15:29/0 = 0
+16:29/0 = 0
+17:29/0 = 0
+18:29/0 = 0
+19:29/0 = 0
+20:29/0 = 0
+21:29/0 = 0
+22:29/0 = 0
+23:29/0 = 0
+24:29/0 = 0
+25:29/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_gyffv"]
+sources/0 = SubResource("TileSetAtlasSource_5rr72")
+
+[node name="Level9" type="Node2D"]
+script = ExtResource("1_vr5lq")
+
+[node name="NextShot" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="Background1" type="Sprite2D" parent="."]
+position = Vector2(575, 324)
+scale = Vector2(3.02083, 3.02778)
+texture = ExtResource("2_42iuy")
+
+[node name="Background2" type="Sprite2D" parent="."]
+position = Vector2(1735, 324)
+scale = Vector2(3.02083, 3.02778)
+texture = ExtResource("2_42iuy")
+
+[node name="Cloud" type="Sprite2D" parent="."]
+position = Vector2(428, 108)
+texture = ExtResource("3_l7aa0")
+
+[node name="Cloud2" type="Sprite2D" parent="."]
+position = Vector2(947, 166)
+texture = ExtResource("3_l7aa0")
+
+[node name="Cloud3" type="Sprite2D" parent="."]
+position = Vector2(1522, 201)
+texture = ExtResource("3_l7aa0")
+
+[node name="Ramp" parent="." instance=ExtResource("4_78lhe")]
+position = Vector2(0, -1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+process_priority = 2
+process_physics_priority = 2
+position = Vector2(659, 345)
+disable_mode = 1
+collision_priority = 2.0
+physics_material_override = SubResource("PhysicsMaterial_gyffv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+process_priority = 1
+process_physics_priority = 1
+position = Vector2(910.969, 409.125)
+shape = SubResource("RectangleShape2D_gyffv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+process_priority = 1
+process_physics_priority = 1
+position = Vector2(320, 311)
+shape = SubResource("RectangleShape2D_gyffv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+process_priority = 1
+process_physics_priority = 1
+position = Vector2(526, -183)
+shape = SubResource("RectangleShape2D_gyffv")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+process_priority = 1
+process_physics_priority = 1
+position = Vector2(671, -230)
+shape = SubResource("RectangleShape2D_gyffv")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D"]
+process_priority = 1
+process_physics_priority = 1
+position = Vector2(898, 105)
+shape = SubResource("RectangleShape2D_gyffv")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D"]
+process_priority = 1
+process_physics_priority = 1
+position = Vector2(1183, -104)
+shape = SubResource("RectangleShape2D_gyffv")
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(287, 345)
+tile_set = SubResource("TileSet_gyffv")
+format = 2
+layer_0/tile_data = PackedInt32Array(983079, 1048576, 16, 1048615, 1048576, 17, 1114151, 1048576, 18, 1179687, 1048576, 19, 1245223, 1048576, 20, 1310759, 1048576, 21, 1376295, 1048576, 22, 1441831, 1048576, 23, 1507367, 1048576, 24, 983080, 1114112, 16, 1048616, 1114112, 17, 1114152, 1114112, 18, 1179688, 1114112, 19, 1245224, 1114112, 20, 1310760, 1114112, 21, 1376296, 1114112, 22, 1441832, 1114112, 23, 1507368, 1114112, 24, 983081, 1179648, 16, 1048617, 1179648, 17, 1114153, 1179648, 18, 1179689, 1179648, 19, 1245225, 1179648, 20, 1310761, 1179648, 21, 1376297, 1179648, 22, 1441833, 1179648, 23, 1507369, 1179648, 24, 983082, 1245184, 16, 1048618, 1245184, 17, 1114154, 1245184, 18, 1179690, 1245184, 19, 1245226, 1245184, 20, 1310762, 1245184, 21, 1376298, 1245184, 22, 1441834, 1245184, 23, 1507370, 1245184, 24, 983083, 1310720, 16, 1048619, 1310720, 17, 1114155, 1310720, 18, 1179691, 1310720, 19, 1245227, 1310720, 20, 1310763, 1310720, 21, 1376299, 1310720, 22, 1441835, 1310720, 23, 1507371, 1310720, 24, 983084, 1376256, 16, 1048620, 1376256, 17, 1114156, 1376256, 18, 1179692, 1376256, 19, 1245228, 1376256, 20, 1310764, 1376256, 21, 1376300, 1376256, 22, 1441836, 1376256, 23, 1507372, 1376256, 24, 983085, 1441792, 16, 1048621, 1441792, 17, 1114157, 1441792, 18, 1179693, 1441792, 19, 1245229, 1441792, 20, 1310765, 1441792, 21, 1376301, 1441792, 22, 1441837, 1441792, 23, 1507373, 1441792, 24, 983086, 1507328, 16, 1048622, 1507328, 17, 1114158, 1507328, 18, 1179694, 1507328, 19, 1245230, 1507328, 20, 1310766, 1507328, 21, 1376302, 1507328, 22, 1441838, 1507328, 23, 1507374, 1507328, 24, 983087, 1572864, 16, 1048623, 1572864, 17, 1114159, 1572864, 18, 1179695, 1572864, 19, 1245231, 1572864, 20, 1310767, 1572864, 21, 1376303, 1572864, 22, 1441839, 1572864, 23, 1507375, 1572864, 24, -1245123, 1048576, 16, -1179587, 1048576, 17, -1114051, 1048576, 18, -1048515, 1048576, 19, -982979, 1048576, 20, -917443, 1048576, 21, -851907, 1048576, 22, -786371, 1048576, 23, -720835, 1048576, 24, -1245122, 1114112, 16, -1179586, 1114112, 17, -1114050, 1114112, 18, -1048514, 1114112, 19, -982978, 1114112, 20, -917442, 1114112, 21, -851906, 1114112, 22, -786370, 1114112, 23, -720834, 1114112, 24, -1245121, 1179648, 16, -1179585, 1179648, 17, -1114049, 1179648, 18, -1048513, 1179648, 19, -982977, 1179648, 20, -917441, 1179648, 21, -851905, 1179648, 22, -786369, 1179648, 23, -720833, 1179648, 24, -1245120, 1245184, 16, -1179584, 1245184, 17, -1114048, 1245184, 18, -1048512, 1245184, 19, -982976, 1245184, 20, -917440, 1245184, 21, -851904, 1245184, 22, -786368, 1245184, 23, -720832, 1245184, 24, -1245119, 1310720, 16, -1179583, 1310720, 17, -1114047, 1310720, 18, -1048511, 1310720, 19, -982975, 1310720, 20, -917439, 1310720, 21, -851903, 1310720, 22, -786367, 1310720, 23, -720831, 1310720, 24, -1245118, 1376256, 16, -1179582, 1376256, 17, -1114046, 1376256, 18, -1048510, 1376256, 19, -982974, 1376256, 20, -917438, 1376256, 21, -851902, 1376256, 22, -786366, 1376256, 23, -720830, 1376256, 24, -1245117, 1441792, 16, -1179581, 1441792, 17, -1114045, 1441792, 18, -1048509, 1441792, 19, -982973, 1441792, 20, -917437, 1441792, 21, -851901, 1441792, 22, -786365, 1441792, 23, -720829, 1441792, 24, -1245116, 1507328, 16, -1179580, 1507328, 17, -1114044, 1507328, 18, -1048508, 1507328, 19, -982972, 1507328, 20, -917436, 1507328, 21, -851900, 1507328, 22, -786364, 1507328, 23, -720828, 1507328, 24, -1245115, 1572864, 16, -1179579, 1572864, 17, -1114043, 1572864, 18, -1048507, 1572864, 19, -982971, 1572864, 20, -917435, 1572864, 21, -851899, 1572864, 22, -786363, 1572864, 23, -720827, 1572864, 24, 131147, 1048576, 16, 196683, 1048576, 17, 262219, 1048576, 18, 327755, 1048576, 19, 393291, 1048576, 20, 458827, 1048576, 21, 524363, 1048576, 22, 589899, 1048576, 23, 655435, 1048576, 24, 131148, 1114112, 16, 196684, 1114112, 17, 262220, 1114112, 18, 327756, 1114112, 19, 393292, 1114112, 20, 458828, 1114112, 21, 524364, 1114112, 22, 589900, 1114112, 23, 655436, 1114112, 24, 131149, 1179648, 16, 196685, 1179648, 17, 262221, 1179648, 18, 327757, 1179648, 19, 393293, 1179648, 20, 458829, 1179648, 21, 524365, 1179648, 22, 589901, 1179648, 23, 655437, 1179648, 24, 131150, 1245184, 16, 196686, 1245184, 17, 262222, 1245184, 18, 327758, 1245184, 19, 393294, 1245184, 20, 458830, 1245184, 21, 524366, 1245184, 22, 589902, 1245184, 23, 655438, 1245184, 24, 131151, 1310720, 16, 196687, 1310720, 17, 262223, 1310720, 18, 327759, 1310720, 19, 393295, 1310720, 20, 458831, 1310720, 21, 524367, 1310720, 22, 589903, 1310720, 23, 655439, 1310720, 24, 131152, 1376256, 16, 196688, 1376256, 17, 262224, 1376256, 18, 327760, 1376256, 19, 393296, 1376256, 20, 458832, 1376256, 21, 524368, 1376256, 22, 589904, 1376256, 23, 655440, 1376256, 24, 131153, 1441792, 16, 196689, 1441792, 17, 262225, 1441792, 18, 327761, 1441792, 19, 393297, 1441792, 20, 458833, 1441792, 21, 524369, 1441792, 22, 589905, 1441792, 23, 655441, 1441792, 24, 131154, 1507328, 16, 196690, 1507328, 17, 262226, 1507328, 18, 327762, 1507328, 19, 393298, 1507328, 20, 458834, 1507328, 21, 524370, 1507328, 22, 589906, 1507328, 23, 655442, 1507328, 24, 131155, 1572864, 16, 196691, 1572864, 17, 262227, 1572864, 18, 327763, 1572864, 19, 393299, 1572864, 20, 458835, 1572864, 21, 524371, 1572864, 22, 589907, 1572864, 23, 655443, 1572864, 24, 1376332, 1048576, 16, 1441868, 1048576, 17, 1507404, 1048576, 18, 1572940, 1048576, 19, 1638476, 1048576, 20, 1704012, 1048576, 21, 1769548, 1048576, 22, 1835084, 1048576, 23, 1900620, 1048576, 24, 1376333, 1114112, 16, 1441869, 1114112, 17, 1507405, 1114112, 18, 1572941, 1114112, 19, 1638477, 1114112, 20, 1704013, 1114112, 21, 1769549, 1114112, 22, 1835085, 1114112, 23, 1900621, 1114112, 24, 1376334, 1179648, 16, 1441870, 1179648, 17, 1507406, 1179648, 18, 1572942, 1179648, 19, 1638478, 1179648, 20, 1704014, 1179648, 21, 1769550, 1179648, 22, 1835086, 1179648, 23, 1900622, 1179648, 24, 1376335, 1245184, 16, 1441871, 1245184, 17, 1507407, 1245184, 18, 1572943, 1245184, 19, 1638479, 1245184, 20, 1704015, 1245184, 21, 1769551, 1245184, 22, 1835087, 1245184, 23, 1900623, 1245184, 24, 1376336, 1310720, 16, 1441872, 1310720, 17, 1507408, 1310720, 18, 1572944, 1310720, 19, 1638480, 1310720, 20, 1704016, 1310720, 21, 1769552, 1310720, 22, 1835088, 1310720, 23, 1900624, 1310720, 24, 1376337, 1376256, 16, 1441873, 1376256, 17, 1507409, 1376256, 18, 1572945, 1376256, 19, 1638481, 1376256, 20, 1704017, 1376256, 21, 1769553, 1376256, 22, 1835089, 1376256, 23, 1900625, 1376256, 24, 1376338, 1441792, 16, 1441874, 1441792, 17, 1507410, 1441792, 18, 1572946, 1441792, 19, 1638482, 1441792, 20, 1704018, 1441792, 21, 1769554, 1441792, 22, 1835090, 1441792, 23, 1900626, 1441792, 24, 1376339, 1507328, 16, 1441875, 1507328, 17, 1507411, 1507328, 18, 1572947, 1507328, 19, 1638483, 1507328, 20, 1704019, 1507328, 21, 1769555, 1507328, 22, 1835091, 1507328, 23, 1900627, 1507328, 24, 1376340, 1572864, 16, 1441876, 1572864, 17, 1507412, 1572864, 18, 1572948, 1572864, 19, 1638484, 1572864, 20, 1704020, 1572864, 21, 1769556, 1572864, 22, 1835092, 1572864, 23, 1900628, 1572864, 24, -1048524, 1048576, 16, -982988, 1048576, 17, -917452, 1048576, 18, -851916, 1048576, 19, -786380, 1048576, 20, -720844, 1048576, 21, -655308, 1048576, 22, -589772, 1048576, 23, -524236, 1048576, 24, -1048523, 1114112, 16, -982987, 1114112, 17, -917451, 1114112, 18, -851915, 1114112, 19, -786379, 1114112, 20, -720843, 1114112, 21, -655307, 1114112, 22, -589771, 1114112, 23, -524235, 1114112, 24, -1048522, 1179648, 16, -982986, 1179648, 17, -917450, 1179648, 18, -851914, 1179648, 19, -786378, 1179648, 20, -720842, 1179648, 21, -655306, 1179648, 22, -589770, 1179648, 23, -524234, 1179648, 24, -1048521, 1245184, 16, -982985, 1245184, 17, -917449, 1245184, 18, -851913, 1245184, 19, -786377, 1245184, 20, -720841, 1245184, 21, -655305, 1245184, 22, -589769, 1245184, 23, -524233, 1245184, 24, -1048520, 1310720, 16, -982984, 1310720, 17, -917448, 1310720, 18, -851912, 1310720, 19, -786376, 1310720, 20, -720840, 1310720, 21, -655304, 1310720, 22, -589768, 1310720, 23, -524232, 1310720, 24, -1048519, 1376256, 16, -982983, 1376256, 17, -917447, 1376256, 18, -851911, 1376256, 19, -786375, 1376256, 20, -720839, 1376256, 21, -655303, 1376256, 22, -589767, 1376256, 23, -524231, 1376256, 24, -1048518, 1441792, 16, -982982, 1441792, 17, -917446, 1441792, 18, -851910, 1441792, 19, -786374, 1441792, 20, -720838, 1441792, 21, -655302, 1441792, 22, -589766, 1441792, 23, -524230, 1441792, 24, -1048517, 1507328, 16, -982981, 1507328, 17, -917445, 1507328, 18, -851909, 1507328, 19, -786373, 1507328, 20, -720837, 1507328, 21, -655301, 1507328, 22, -589765, 1507328, 23, -524229, 1507328, 24, -1048516, 1572864, 16, -982980, 1572864, 17, -917444, 1572864, 18, -851908, 1572864, 19, -786372, 1572864, 20, -720836, 1572864, 21, -655300, 1572864, 22, -589764, 1572864, 23, -524228, 1572864, 24, -720803, 1048576, 16, -655267, 1048576, 17, -589731, 1048576, 18, -524195, 1048576, 19, -458659, 1048576, 20, -393123, 1048576, 21, -327587, 1048576, 22, -262051, 1048576, 23, -196515, 1048576, 24, -720802, 1114112, 16, -655266, 1114112, 17, -589730, 1114112, 18, -524194, 1114112, 19, -458658, 1114112, 20, -393122, 1114112, 21, -327586, 1114112, 22, -262050, 1114112, 23, -196514, 1114112, 24, -720801, 1179648, 16, -655265, 1179648, 17, -589729, 1179648, 18, -524193, 1179648, 19, -458657, 1179648, 20, -393121, 1179648, 21, -327585, 1179648, 22, -262049, 1179648, 23, -196513, 1179648, 24, -720800, 1245184, 16, -655264, 1245184, 17, -589728, 1245184, 18, -524192, 1245184, 19, -458656, 1245184, 20, -393120, 1245184, 21, -327584, 1245184, 22, -262048, 1245184, 23, -196512, 1245184, 24, -720799, 1310720, 16, -655263, 1310720, 17, -589727, 1310720, 18, -524191, 1310720, 19, -458655, 1310720, 20, -393119, 1310720, 21, -327583, 1310720, 22, -262047, 1310720, 23, -196511, 1310720, 24, -720798, 1376256, 16, -655262, 1376256, 17, -589726, 1376256, 18, -524190, 1376256, 19, -458654, 1376256, 20, -393118, 1376256, 21, -327582, 1376256, 22, -262046, 1376256, 23, -196510, 1376256, 24, -720797, 1441792, 16, -655261, 1441792, 17, -589725, 1441792, 18, -524189, 1441792, 19, -458653, 1441792, 20, -393117, 1441792, 21, -327581, 1441792, 22, -262045, 1441792, 23, -196509, 1441792, 24, -720796, 1507328, 16, -655260, 1507328, 17, -589724, 1507328, 18, -524188, 1507328, 19, -458652, 1507328, 20, -393116, 1507328, 21, -327580, 1507328, 22, -262044, 1507328, 23, -196508, 1507328, 24, -720795, 1572864, 16, -655259, 1572864, 17, -589723, 1572864, 18, -524187, 1572864, 19, -458651, 1572864, 20, -393115, 1572864, 21, -327579, 1572864, 22, -262043, 1572864, 23, -196507, 1572864, 24)
+
+[node name="BasicPenguinButton" type="Button" parent="."]
+offset_left = 7.0
+offset_top = 491.0
+offset_right = 80.0
+offset_bottom = 530.0
+text = "Basic"
+
+[node name="Sprite2D" type="Sprite2D" parent="BasicPenguinButton"]
+visible = false
+position = Vector2(35, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_ju5g3")
+
+[node name="BasicPenguinButton" type="TextureButton" parent="BasicPenguinButton"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -84.0
+offset_right = 115.0
+offset_bottom = 69.0
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("6_ju5g3")
+texture_pressed = ExtResource("6_ju5g3")
+texture_hover = ExtResource("6_ju5g3")
+
+[node name="Label" type="Label" parent="BasicPenguinButton"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -73.0
+offset_right = 83.0
+offset_bottom = -45.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "x1"
+
+[node name="RockPenguinButton" type="Button" parent="."]
+offset_left = 161.0
+offset_top = 490.0
+offset_right = 234.0
+offset_bottom = 529.0
+text = "Rock"
+
+[node name="Sprite2D" type="Sprite2D" parent="RockPenguinButton"]
+visible = false
+position = Vector2(35, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_2i8fw")
+
+[node name="RockPenguinButton" type="TextureButton" parent="RockPenguinButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -69.0
+offset_right = 119.0
+offset_bottom = 84.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("7_2i8fw")
+texture_pressed = ExtResource("7_2i8fw")
+texture_hover = ExtResource("7_2i8fw")
+
+[node name="Label" type="Label" parent="RockPenguinButton"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -73.0
+offset_right = 83.0
+offset_bottom = -41.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "x1"
+
+[node name="BabyPenguinButton" type="Button" parent="."]
+offset_left = 84.0
+offset_top = 491.0
+offset_right = 157.0
+offset_bottom = 530.0
+text = "Baby"
+
+[node name="Sprite2D" type="Sprite2D" parent="BabyPenguinButton"]
+visible = false
+position = Vector2(35, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_pegiy")
+
+[node name="BabyPenguinButton" type="TextureButton" parent="BabyPenguinButton"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -50.0
+offset_right = 132.0
+offset_bottom = 103.0
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("6_ju5g3")
+texture_pressed = ExtResource("6_ju5g3")
+texture_hover = ExtResource("6_ju5g3")
+
+[node name="Label" type="Label" parent="BabyPenguinButton"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -73.0
+offset_right = 83.0
+offset_bottom = -45.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "x1"
+
+[node name="PuffinPenguinButton" type="Button" parent="."]
+offset_left = 4.0
+offset_top = 601.0
+offset_right = 77.0
+offset_bottom = 640.0
+text = "Puffin"
+
+[node name="Sprite2D" type="Sprite2D" parent="PuffinPenguinButton"]
+visible = false
+position = Vector2(35, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_pegiy")
+
+[node name="PuffinPenguinButton" type="TextureButton" parent="PuffinPenguinButton"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -69.0
+offset_right = 120.0
+offset_bottom = 84.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("8_pegiy")
+texture_pressed = ExtResource("8_pegiy")
+texture_hover = ExtResource("8_pegiy")
+
+[node name="Label" type="Label" parent="PuffinPenguinButton"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -73.0
+offset_right = 83.0
+offset_bottom = -45.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "x1"
+
+[node name="NimrodPenguinButton" type="Button" parent="."]
+offset_left = 81.0
+offset_top = 601.0
+offset_right = 154.0
+offset_bottom = 640.0
+text = "Nimrod"
+
+[node name="Sprite2D" type="Sprite2D" parent="NimrodPenguinButton"]
+visible = false
+position = Vector2(35, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_pegiy")
+
+[node name="NimrodPenguinButton" type="TextureButton" parent="NimrodPenguinButton"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 7.0
+offset_right = 180.0
+offset_bottom = 160.0
+rotation = 3.14159
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("6_ju5g3")
+texture_pressed = ExtResource("6_ju5g3")
+texture_hover = ExtResource("6_ju5g3")
+
+[node name="Label" type="Label" parent="NimrodPenguinButton"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -73.0
+offset_right = 83.0
+offset_bottom = -45.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "x1"
+
+[node name="EmperorPenguinButton" type="Button" parent="."]
+offset_left = 159.0
+offset_top = 601.0
+offset_right = 235.0
+offset_bottom = 640.0
+text = "Emperor"
+
+[node name="Sprite2D" type="Sprite2D" parent="EmperorPenguinButton"]
+visible = false
+position = Vector2(35, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_0jfd3")
+
+[node name="EmperorPenguinButton" type="TextureButton" parent="EmperorPenguinButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -69.0
+offset_right = 119.0
+offset_bottom = 84.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("9_0jfd3")
+texture_pressed = ExtResource("9_0jfd3")
+texture_hover = ExtResource("9_0jfd3")
+
+[node name="Label" type="Label" parent="EmperorPenguinButton"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -73.0
+offset_right = 83.0
+offset_bottom = -45.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "x1"
+
+[node name="BigGolem" parent="." instance=ExtResource("13_x48lw")]
+position = Vector2(981, 551)
+
+[node name="BigGolem2" parent="." instance=ExtResource("13_x48lw")]
+position = Vector2(1183, 55)
+
+[node name="BigGolem3" parent="." instance=ExtResource("13_x48lw")]
+position = Vector2(1339, 8)
+
+[node name="BigGolem4" parent="." instance=ExtResource("13_x48lw")]
+position = Vector2(1845, 136)
+
+[node name="BigGolem5" parent="." instance=ExtResource("13_x48lw")]
+position = Vector2(1559, 343)
+
+[node name="BigGolem6" parent="." instance=ExtResource("13_x48lw")]
+position = Vector2(1564, 648)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(575, 323)
+position_smoothing_enabled = true
+script = ExtResource("14_5uo71")
+
+[node name="Pause" type="Button" parent="Camera"]
+offset_left = 371.0
+offset_top = -312.0
+offset_right = 564.0
+offset_bottom = -246.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Pause (x)"
+
+[node name="PauseMenu" type="Sprite2D" parent="Camera"]
+visible = false
+position = Vector2(49, 46.037)
+scale = Vector2(0.603604, 0.999748)
+texture = ExtResource("15_137nj")
+
+[node name="star1" type="Sprite2D" parent="Camera/PauseMenu"]
+position = Vector2(-178.119, 3.24033)
+scale = Vector2(1.03909, 0.625725)
+texture = ExtResource("16_mgomn")
+
+[node name="star2" type="Sprite2D" parent="Camera/PauseMenu"]
+position = Vector2(-0.850708, 3.24033)
+scale = Vector2(1.03909, 0.625725)
+texture = ExtResource("16_mgomn")
+
+[node name="star3" type="Sprite2D" parent="Camera/PauseMenu"]
+position = Vector2(168.134, 3.24033)
+scale = Vector2(1.03909, 0.625725)
+texture = ExtResource("16_mgomn")
+
+[node name="Close" type="Button" parent="Camera"]
+visible = false
+offset_left = 67.0
+offset_top = -75.0
+offset_right = 222.0
+offset_bottom = -9.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Close (x)"
+
+[node name="Fish" type="Label" parent="Camera"]
+visible = false
+offset_left = -118.0
+offset_top = -71.0
+offset_right = 72.0
+offset_bottom = -13.0
+theme_override_colors/font_color = Color(0, 0, 0.85098, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+text = "100 Fish"
+
+[node name="Retry" type="Button" parent="Camera"]
+visible = false
+offset_left = 8.0
+offset_top = 106.0
+offset_right = 104.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Retry"
+
+[node name="Next" type="Button" parent="Camera"]
+visible = false
+offset_left = 125.0
+offset_top = 105.0
+offset_right = 221.0
+offset_bottom = 171.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Next"
+
+[node name="LevelSelection" type="Button" parent="Camera"]
+visible = false
+offset_left = -120.0
+offset_top = 105.0
+offset_right = -10.0
+offset_bottom = 171.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Levels"
+
+[node name="SeekRight" type="TextureButton" parent="Camera"]
+offset_left = 576.0
+offset_top = 220.0
+offset_right = 681.0
+offset_bottom = 313.0
+rotation = 1.5708
+texture_normal = ExtResource("17_lvfx8")
+texture_pressed = ExtResource("17_lvfx8")
+texture_hover = ExtResource("17_lvfx8")
+
+[node name="SeekLeft" type="TextureButton" parent="Camera"]
+offset_left = -575.0
+offset_top = 323.0
+offset_right = -470.0
+offset_bottom = 416.0
+rotation = 4.71239
+texture_normal = ExtResource("17_lvfx8")
+texture_pressed = ExtResource("17_lvfx8")
+texture_hover = ExtResource("17_lvfx8")
+
+[connection signal="timeout" from="NextShot" to="." method="_on_next_shot_timeout"]
+[connection signal="pressed" from="Camera/Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Camera/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Camera/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Camera/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Camera/LevelSelection" to="." method="_on_level_selection_pressed"]
+[connection signal="pressed" from="Camera/SeekRight" to="." method="_on_seek_right_pressed"]
+[connection signal="pressed" from="Camera/SeekLeft" to="." method="_on_seek_left_pressed"]

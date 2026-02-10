@@ -1,0 +1,150 @@
+[gd_scene load_steps=18 format=3 uid="uid://dfklfany5huoi"]
+
+[ext_resource type="Script" uid="uid://ddcpk55mp4giw" path="res://golem.gd" id="1_uo40p"]
+[ext_resource type="Texture2D" uid="uid://bawssnbc4g3x8" path="res://art/Golem_1/Blue/White_Swoosh_VFX/Golem_1_hurt.png" id="2_i6v8o"]
+[ext_resource type="Texture2D" uid="uid://o1d02nynmtmu" path="res://art/Golem_1/Blue/White_Swoosh_VFX/Golem_1_idle.png" id="2_m6pht"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mngyh"]
+size = Vector2(36, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sodic"]
+atlas = ExtResource("2_i6v8o")
+region = Rect2(0, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcfva"]
+atlas = ExtResource("2_i6v8o")
+region = Rect2(90, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqi2h"]
+atlas = ExtResource("2_i6v8o")
+region = Rect2(180, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1won"]
+atlas = ExtResource("2_i6v8o")
+region = Rect2(270, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwvwd"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(0, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fclou"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(90, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4dhe"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(180, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7uaq"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(270, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysd6k"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(360, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng0mj"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(450, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hcuo"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(540, 0, 90, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nenw"]
+atlas = ExtResource("2_m6pht")
+region = Rect2(630, 0, 90, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oit0b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sodic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcfva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqi2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1won")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sodic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcfva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sodic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcfva")
+}],
+"loop": true,
+"name": &"hurt2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwvwd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fclou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4dhe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7uaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysd6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ng0mj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hcuo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nenw")
+}],
+"loop": true,
+"name": &"sit",
+"speed": 5.0
+}]
+
+[node name="IceGolem" type="RigidBody2D" groups=["golems"]]
+mass = 0.5
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_uo40p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_mngyh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -13)
+sprite_frames = SubResource("SpriteFrames_oit0b")
+animation = &"hurt2"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="checkDeath" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="checkDeath" to="." method="_on_check_death_timeout"]

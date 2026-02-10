@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnd31cx2bpkj5"]
+
+[ext_resource type="Script" uid="uid://dnluswvg1hv1w" path="res://iceblack_1.gd" id="1_0a8gv"]
+[ext_resource type="Texture2D" uid="uid://b0cb6lq8uj53y" path="res://art/ice/blackIce1.png" id="2_5l8sv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p85m"]
+size = Vector2(10, 46)
+
+[node name="Blackice" type="RigidBody2D"]
+mass = 4.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_0a8gv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5p85m")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(5, 2.5332e-07)
+scale = Vector2(0.04, 0.092)
+texture = ExtResource("2_5l8sv")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

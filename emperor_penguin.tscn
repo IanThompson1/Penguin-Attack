@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://bt03cm8kk3hem"]
+
+[ext_resource type="Script" uid="uid://d1uvi1dekana5" path="res://emperor_penguin.gd" id="1_28c4y"]
+[ext_resource type="Texture2D" uid="uid://g0jdq2b0q7ej" path="res://art/penguin emperor 1.png" id="2_devqr"]
+[ext_resource type="Texture2D" uid="uid://dxxdo5sh4hwxa" path="res://art/penguin emperor 2.png" id="3_28c4y"]
+[ext_resource type="Texture2D" uid="uid://bo3mvfbvnwvw5" path="res://art/penguin emperor 3.png" id="4_rwmm1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wpjn5"]
+friction = 0.05
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4vbg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_devqr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_28c4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rwmm1")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_devqr")
+}],
+"loop": true,
+"name": &"slide",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wpjn5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wpjn5"]
+radius = 14.0
+height = 56.0
+
+[node name="EmperorPenguin" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_wpjn5")
+gravity_scale = 0.7
+freeze_mode = 1
+continuous_cd = 2
+linear_damp = 0.1
+script = ExtResource("1_28c4y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(2, 7)
+scale = Vector2(0.45, 0.45)
+sprite_frames = SubResource("SpriteFrames_q4vbg")
+animation = &"slide"
+speed_scale = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+material = SubResource("CanvasItemMaterial_wpjn5")
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_wpjn5")
+
+[node name="Temp kill" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="check death" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Temp kill" to="." method="_on_temp_kill_timeout"]
+[connection signal="timeout" from="check death" to="." method="_on_check_death_timeout"]

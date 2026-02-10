@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://csu8tk0g1cvo4"]
+
+[ext_resource type="Script" uid="uid://ba3lwuov0coa5" path="res://icebasic_3.gd" id="1_cmd2m"]
+[ext_resource type="Texture2D" uid="uid://svlq2ohtnlwh" path="res://art/ice/basicIce1.png" id="2_b1x5i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5p85m"]
+size = Vector2(40, 184)
+
+[node name="BasicIce" type="RigidBody2D"]
+mass = 3.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_cmd2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_5p85m")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(21, 0)
+scale = Vector2(0.16, 0.368)
+texture = ExtResource("2_b1x5i")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

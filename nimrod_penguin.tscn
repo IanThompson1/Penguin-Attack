@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://qcatxwbioaab"]
+
+[ext_resource type="Script" uid="uid://d1qorjm6oock4" path="res://nimrod_penguin.gd" id="1_2deqs"]
+[ext_resource type="Texture2D" uid="uid://c4suw51561oap" path="res://art/penguin chinstrap 1.png" id="2_3mfur"]
+[ext_resource type="Texture2D" uid="uid://cphlh5wfitfxi" path="res://art/penguin chinstrap 2.png" id="3_smgfy"]
+[ext_resource type="Texture2D" uid="uid://bo0uyi0tnu7p5" path="res://art/penguin chinstrap 3.png" id="4_2xbmy"]
+[ext_resource type="Texture2D" uid="uid://ejv6w4h2n5t8" path="res://art/penguin chinstrap 4.png" id="5_uxnk2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wpjn5"]
+friction = 0.05
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4vbg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3mfur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_smgfy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2xbmy")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_uxnk2")
+}],
+"loop": true,
+"name": &"slide",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wpjn5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wpjn5"]
+radius = 11.0
+height = 56.0
+
+[node name="NimrodPenguin" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_wpjn5")
+gravity_scale = 0.7
+freeze_mode = 1
+continuous_cd = 2
+linear_damp = 0.1
+script = ExtResource("1_2deqs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 4)
+rotation = -3.26202
+scale = Vector2(0.45, 0.45)
+sprite_frames = SubResource("SpriteFrames_q4vbg")
+animation = &"fly"
+speed_scale = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+material = SubResource("CanvasItemMaterial_wpjn5")
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_wpjn5")
+
+[node name="Temp kill" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="FunSpin" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="check death" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Temp kill" to="." method="_on_temp_kill_timeout"]
+[connection signal="timeout" from="FunSpin" to="." method="fun_spin"]
+[connection signal="timeout" from="check death" to="." method="_on_check_death_timeout"]

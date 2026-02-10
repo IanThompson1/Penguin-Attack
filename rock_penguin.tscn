@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxytkqsrdacqb"]
+
+[ext_resource type="Script" uid="uid://boo3ibcydqles" path="res://rock_penguin.gd" id="1_i11bq"]
+[ext_resource type="Texture2D" uid="uid://dld2b6teftins" path="res://art/penguin rockhopper 1.png" id="3_i11bq"]
+[ext_resource type="Texture2D" uid="uid://deog3ksjeibsx" path="res://art/penguin rockhopper 2.png" id="4_jda3w"]
+[ext_resource type="Texture2D" uid="uid://whygywrxgo88" path="res://art/penguin rockhopper 3.png" id="5_8fafu"]
+[ext_resource type="Texture2D" uid="uid://51n86s6o706i" path="res://art/penguin rockhopper 4.png" id="6_flx86"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wpjn5"]
+friction = 0.05
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4vbg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_i11bq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jda3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8fafu")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_flx86")
+}],
+"loop": true,
+"name": &"slide",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wpjn5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wpjn5"]
+radius = 11.0
+height = 56.0
+
+[node name="RockPenguin" type="RigidBody2D" groups=["rock"]]
+physics_material_override = SubResource("PhysicsMaterial_wpjn5")
+gravity_scale = 0.7
+freeze_mode = 1
+continuous_cd = 2
+linear_damp = 0.1
+script = ExtResource("1_i11bq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, 4)
+rotation = -0.120428
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_q4vbg")
+animation = &"fly"
+speed_scale = 1.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+material = SubResource("CanvasItemMaterial_wpjn5")
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_wpjn5")
+
+[node name="Temp kill" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="check death" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Temp kill" to="." method="_on_temp_kill_timeout"]
+[connection signal="timeout" from="check death" to="." method="_on_check_death_timeout"]
